@@ -1,0 +1,66 @@
+import ContentCard from "./ContentCard";
+import { trackEvent } from "../tracking/piano";
+
+export default function CtaContent({ page, project, onOpenGraphic }) {
+  const cta = page.primaryCta;
+  const onCta = () => {
+    if (!cta?.url) return;
+    trackEvent("outbound_click", {
+      link_label: cta.label,
+      destination_url: cta.url,
+      destination_id: cta.destinationId,
+      chapter_id: page.id,
+      module_id: project.meta.moduleId
+    });
+  };
+
+  return (
+    <ContentCard wide>
+      <p className="page-kicker">{page.kicker}</p>
+      <h2>{page.title}</h2>
+      {page.subtitle && <p className="page-subtitle">{page.subtitle}</p>}
+
+      {page.inlineImage && (
+        <img
+          className="inline-figure inline-figure--chapter cme-cta-visual"
+          src={page.inlineImage}
+          alt={page.inlineImageAlt || page.title}
+          loading="lazy"
+        />
+      )}
+
+      {page.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+
+      {page.badges?.length > 0 && (
+        <div className="cme-badges" aria-label="CME-Merkmale">
+          {page.badges.map((badge) => <span key={badge}>{badge}</span>)}
+        </div>
+      )}
+
+      {page.bullets?.length > 0 && (
+        <ul className="editorial-list cme-bullet-list">
+          {page.bullets.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      )}
+
+      {cta?.url && (
+        <div className="cta-row cta-row--final">
+          <a className="primary-cta primary-cta--cme" href={cta.url} target="_blank" rel="noreferrer" onClick={onCta}>
+            {cta.label}
+          </a>
+        </div>
+      )}
+
+      {page.note && <div className="important-note">{page.note}</div>}
+
+      {onOpenGraphic && (
+        <div className="graphic-open-row">
+          <button className="graphic-open-button" onClick={onOpenGraphic} aria-label="Grafik öffnen">
+            <span className="graphic-open-button__icon" aria-hidden="true">⌕</span>
+            <span>Grafik öffnen</span>
+          </button>
+        </div>
+      )}
+    </ContentCard>
+  );
+}

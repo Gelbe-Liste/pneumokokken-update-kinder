@@ -1,0 +1,8 @@
+{
+  "name": "Pneumokokken-Impfung bei Kindern | med.i.scroll",
+  "short_name": "Pneumokokken",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffdc00"
+}
