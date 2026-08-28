@@ -1538,3 +1538,43 @@ button.secondary-cta {
     font-size: .75rem;
   }
 }
+
+/* =========================================================
+   Responsive headline hyphenation – Pneumokokken project v0.2
+   Prevents long German medical terms from overflowing cards
+   on narrow screens while preserving the v2 desktop look.
+   ========================================================= */
+.content-card h1,
+.content-card h2,
+.content-card h3,
+.mega-stat,
+.page-subtitle,
+.hero-card__subtitle {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+@media (max-width: 640px) {
+  .content-card h1,
+  .content-card h2,
+  .mega-stat {
+    max-width: 100%;
+  }
+
+  .content-card h1 {
+    font-size: clamp(2.55rem, 12vw, 4.35rem);
+    line-height: 1.0;
+  }
+
+  .content-card h2 {
+    font-size: clamp(1.85rem, 8.7vw, 3rem);
+    line-height: 1.02;
+  }
+
+  .mega-stat {
+    font-size: clamp(2.45rem, 11.5vw, 4.15rem) !important;
+    line-height: 1.0 !important;
+  }
+}
