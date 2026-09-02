@@ -1,6 +1,9 @@
 import ContentCard from "./ContentCard";
+import InlineGraphic from "./InlineGraphic";
 
 export default function StepsContent({ page, onOpenGraphic }) {
+  const hasInlineGraphic = Boolean(page.inlineImage);
+
   return (
     <ContentCard wide>
       <p className="page-kicker">{page.kicker}</p>
@@ -8,15 +11,15 @@ export default function StepsContent({ page, onOpenGraphic }) {
       {page.subtitle && <p className="page-subtitle">{page.subtitle}</p>}
 
       {page.inlineImage && (
-        <img
-          className="inline-figure inline-figure--chapter"
+        <InlineGraphic
           src={page.inlineImage}
           alt={page.inlineImageAlt || page.title}
-          loading="lazy"
+          className="inline-figure--chapter"
+          onOpenGraphic={onOpenGraphic}
         />
       )}
 
-      <p className="page-subtitle">{page.intro}</p>
+      {page.intro && <p className="page-subtitle">{page.intro}</p>}
       <div className="steps">
         {page.steps.map((step, index) => (
           <section className="step" key={step.title}>
@@ -34,9 +37,10 @@ export default function StepsContent({ page, onOpenGraphic }) {
         ))}
       </div>
       {page.quote && <blockquote className="editorial-quote">{page.quote}</blockquote>}
-      {onOpenGraphic && (
+
+      {onOpenGraphic && !hasInlineGraphic && (
         <div className="graphic-open-row">
-          <button className="graphic-open-button" onClick={onOpenGraphic} aria-label="Grafik öffnen">
+          <button type="button" className="graphic-open-button" onClick={onOpenGraphic} aria-label="Grafik öffnen">
             <span className="graphic-open-button__icon" aria-hidden="true">⌕</span>
             <span>Grafik öffnen</span>
           </button>

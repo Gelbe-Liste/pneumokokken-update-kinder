@@ -17,7 +17,7 @@ import { generateProjectPdf } from "./pdf/generatePdf";
 import { trackEvent, trackOnce } from "./tracking/piano";
 
 function PageContent({ page, onOpenGraphic, onPdf, pdfGenerating }) {
-  const graphicHandler = page.zoomable ? onOpenGraphic : undefined;
+  const graphicHandler = page.inlineImage || page.zoomable ? onOpenGraphic : undefined;
   switch (page.kind) {
     case "hero": return <HeroContent page={page} />;
     case "stats": return <StatsContent page={page} onOpenGraphic={graphicHandler} />;

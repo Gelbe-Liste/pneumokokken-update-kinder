@@ -1,8 +1,11 @@
 import ContentCard from "./ContentCard";
+import InlineGraphic from "./InlineGraphic";
 import { trackEvent } from "../tracking/piano";
 
 export default function CtaContent({ page, project, onOpenGraphic }) {
   const cta = page.primaryCta;
+  const hasInlineGraphic = Boolean(page.inlineImage);
+
   const onCta = () => {
     if (!cta?.url) return;
     trackEvent("outbound_click", {
@@ -21,11 +24,11 @@ export default function CtaContent({ page, project, onOpenGraphic }) {
       {page.subtitle && <p className="page-subtitle">{page.subtitle}</p>}
 
       {page.inlineImage && (
-        <img
-          className="inline-figure inline-figure--chapter cme-cta-visual"
+        <InlineGraphic
           src={page.inlineImage}
           alt={page.inlineImageAlt || page.title}
-          loading="lazy"
+          className="inline-figure--chapter cme-cta-visual"
+          onOpenGraphic={onOpenGraphic}
         />
       )}
 
@@ -53,9 +56,9 @@ export default function CtaContent({ page, project, onOpenGraphic }) {
 
       {page.note && <div className="important-note">{page.note}</div>}
 
-      {onOpenGraphic && (
+      {onOpenGraphic && !hasInlineGraphic && (
         <div className="graphic-open-row">
-          <button className="graphic-open-button" onClick={onOpenGraphic} aria-label="Grafik öffnen">
+          <button type="button" className="graphic-open-button" onClick={onOpenGraphic} aria-label="Grafik öffnen">
             <span className="graphic-open-button__icon" aria-hidden="true">⌕</span>
             <span>Grafik öffnen</span>
           </button>
