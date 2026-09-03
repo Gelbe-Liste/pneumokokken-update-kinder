@@ -356,35 +356,8 @@ export const project = {
       quote: "Die einfache Regel endet dort, wo Vorimpfung, Risiko und Timing zusammenkommen – genau hier beginnt die CME-Vertiefung."
     },
     {
-      id: "literatur",
-      number: "12",
-      nav: "Literatur & Download",
-      kicker: "Quellen",
-      title: "Literatur & weiterführende Informationen",
-      tone: "light",
-      align: "left",
-      kind: "sources",
-      long: true,
-      primaryCta: {
-        label: "Aktuelle STIKO-Empfehlungen öffnen",
-        url: "https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Staendige-Impfkommission/Empfehlungen/empfehlungen-node.html"
-      },
-      pdfCtaLabel: "Inhalte als PDF erstellen"
-    },
-    {
-      id: "impressum",
-      number: "13",
-      nav: "Impressum",
-      kicker: "Rechtliche Angaben",
-      title: "Impressum",
-      tone: "light",
-      align: "left",
-      kind: "imprint",
-      long: true
-    },
-    {
       id: "cme-vertiefung",
-      number: "14",
+      number: "12",
       nav: "CME vertiefen",
       kicker: "CME vertiefen",
       title: "Pneumokokkenimpfung bei Kindern – Fachwissen vertiefen",
@@ -414,6 +387,33 @@ export const project = {
         url: "https://campus.gelbe-liste.de/",
         destinationId: "cme-pneumokokken-kinder"
       }
+    },
+    {
+      id: "literatur",
+      number: "13",
+      nav: "Literatur & Download",
+      kicker: "Quellen",
+      title: "Literatur & weiterführende Informationen",
+      tone: "light",
+      align: "left",
+      kind: "sources",
+      long: true,
+      primaryCta: {
+        label: "Aktuelle STIKO-Empfehlungen öffnen",
+        url: "https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Staendige-Impfkommission/Empfehlungen/empfehlungen-node.html"
+      },
+      pdfCtaLabel: "Inhalte als PDF erstellen"
+    },
+    {
+      id: "impressum",
+      number: "14",
+      nav: "Impressum",
+      kicker: "Rechtliche Angaben",
+      title: "Impressum",
+      tone: "light",
+      align: "left",
+      kind: "imprint",
+      long: true
     }
   ]
 };
