@@ -10,8 +10,9 @@ Arbeitsprojekt für das Scrollytelling **„Pneumokokken-Impfung bei Kindern“*
 - 14 Scroll-Kapitel inkl. Quellen, Impressum und finalem CME-CTA
 - echte clientseitige PDF-Erstellung über jsPDF
 - mobile Navigation, Kapitelmenü, Fortschrittsanzeige und Grafik-Lightbox aus v2 übernommen
-- Piano-Tracking-Adapter aus v2 übernommen; **Piano SDK, site_id und collectDomain sind weiterhin noch nicht produktiv konfiguriert**
-- Debug-Fallback-Queue projektspezifisch auf `window.__MEDI_SCROLL_TRACKING__` neutralisiert
+- Piano Analytics auf den Stand des med.i.scroll-Mastertemplates v5 (08.09.2026) aktualisiert
+- Vidal-/Gelbe-Liste-Semantik: `page.display`, `click.action`, `pop_in.display`; Custom Events `chapter.display`, `page.scroll`, `video.*`
+- Debug-Fallback-Queue generisch über `window.__MEDI_SCROLL_TRACKING__`; produktive Aktivierung weiterhin bewusst über `VITE_PIANO_ENABLED` gesteuert
 
 ## Inhaltsdramaturgie
 
@@ -72,5 +73,19 @@ Das Projekt kann in ein eigenes GitHub-Repository mit dem Arbeitstitel `pneumoko
 3. Medizinische Angaben, STIKO-Abstände und Serotypendaten gegen die zum Go-live aktuelle Primärquelle prüfen.
 4. Referentennamen erst nach verbindlicher Zusage im CTA ergänzen.
 5. Sponsor-/Compliance-Review der neutralen PCV13/PCV15/PCV20-Einordnung.
-6. Piano SDK, `site_id`, `collectDomain` und Vidal-Semantik final abstimmen und produktiv aktivieren.
+6. Neue Piano Custom Properties/Events im Data Model validieren und nach interner Freigabe `VITE_PIANO_ENABLED=true` im produktiven Vercel-Projekt setzen.
 7. Finale Bild-/Grafiknachweise ergänzen.
+
+
+## Piano Analytics – Migration 08.09.2026
+
+Das Tracking entspricht jetzt technisch dem med.i.scroll-Mastertemplate v5. Die frühere Eventstruktur `chapter_view`, `scroll_depth`, `module_complete`, `image_view_*`, `outbound_click`, `navigation_click` und `pdf_generate_*` wurde auf die aktuelle gemeinsame Semantik migriert.
+
+- `page.display`: Einstieg / Reichweite
+- `chapter.display`: Chapter Reach (35-%-Sichtbarkeit)
+- `page.scroll` + `scroll_rate`: 25/50/75/100 %; 100 % nur am tatsächlichen Dokumentende
+- `click.action`: Grafik Open/Close/Zoom, PDF Generate/Download, CTA/Links, Navigation, Menü
+- `pop_in.display`: Kapitelmenü sichtbar
+- `video.start`, `video.progress`, `video.complete`: Video-Konsum
+
+Projektwerte stehen in `project.meta.analytics`; stabile Projekt-ID: `project.meta.projectId`. Details siehe `PIANO-ANALYTICS.md`.

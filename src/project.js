@@ -20,9 +20,27 @@ export const project = {
     description: "med.i.scroll – Pneumokokken-Impfung bei Kindern: vom Serotyp zur individuellen Impfentscheidung",
     logo: "/assets/images/glo-logo.png",
     logoUrl: "https://www.gelbe-liste.de/",
-    moduleId: "pneumokokken-update-kinder",
-    analyticsPage: "med-i-scroll-pneumokokken-update-kinder",
-    analyticsChapter1: "paediatrie-impfpraevention",
+    moduleId: "pneumokokken-update-kinder", // Legacy-Alias; für neue Analytics projectId verwenden
+    analyticsPage: "med-i-scroll-pneumokokken-update-kinder", // Legacy-Alias
+    analyticsChapter1: "paediatrie-impfpraevention", // Legacy-Alias
+    projectId: "pneumokokken-update-kinder",
+    analytics: {
+      page: "med.i.scroll | Pneumokokken-Impfung bei Kindern",
+      pageType: "Microsite",
+      visitorType: "Not logged",
+      medicalField: "Kinder- und Jugendmedizin",
+      indication: "Pneumokokken-Impfung bei Kindern",
+      articleCategory: ["MED.I.SCROLL", "IMPFPRÄVENTION"],
+      tags: ["med.i.scroll", "Gelbe Liste", "Pneumokokken", "Pädiatrie", "Impfprävention"],
+      product: {
+        name: "",
+        molecules: [],
+        titulaire: "",
+        atcClassCodes: [],
+        atcClassNames: [],
+        ucd10Codes: []
+      }
+    },
     pdfFileName: "Pneumokokken-Update-Kinder_Gelbe-Liste.pdf",
     pdfSubject: "Pneumokokken-Impfung bei Kindern | Gelbe Liste",
     pdfAuthor: "Vidal MMI Germany GmbH",
