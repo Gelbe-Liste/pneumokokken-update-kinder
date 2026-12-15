@@ -546,7 +546,7 @@ export const project = {
         "Risikokinder früh erkennen, Risikogruppen differenzieren und Impfentscheidungen ab zwei Jahren ableiten",
         "Vorimpfungen mit PCV oder PPSV23, fallbezogene Impfplanung, Praxisfälle und FAQ"
       ],
-      badges: ["2 Fortbildungsteile", "3 CME-Punkte* (zertifiziert)", "Verfügbar bis 19.12.2027"],
+      badges: ["2 Fortbildungsteile", "3 CME-Punkte* (zertifiziert)", "Verfügbar bis 10.12.2027"],
       note: "* Die 3 CME-Punkte erhalten Sie nach dem Lernen mit dem Videomaterial und dem Bestehen des Wissenstests mit 10 Fragen (mindestens 70 % richtige Antworten).",
       primaryCta: {
         label: "Jetzt CME-Fortbildung starten",
