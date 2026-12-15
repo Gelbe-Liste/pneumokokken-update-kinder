@@ -174,7 +174,7 @@ h1, h2, h3, p { text-wrap: pretty; }
 .stat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 24px 0; }
 .stat-tile { padding: 18px; background: rgba(255,220,0,.94); color: #111; }
 .stat-tile strong { display: block; font-size: clamp(2rem,4.2vw,3.8rem); line-height: .9; letter-spacing: -.05em; }
-.stat-tile span { display: block; margin-top: 9px; font-weight: 700; font-size: .84rem; line-height: 1.25; }
+.stat-tile span { display: block; margin-top: 9px; font-weight: 700; font-size: .96rem; line-height: 1.3; }
 .country-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 18px 0; }
 .country-grid span { padding: 8px 10px; border-bottom: 1px solid currentColor; font-weight: 800; font-size: .9rem; }
 .inline-figure { width: 100%; max-height: 270px; object-fit: contain; background: white; margin-top: 16px; border: 1px solid rgba(0,0,0,.12); }
@@ -183,7 +183,36 @@ h1, h2, h3, p { text-wrap: pretty; }
 .editorial-list li { margin: 9px 0; padding-left: 4px; font-size: clamp(.96rem,1.25vw,1.08rem); line-height: 1.45; }
 .editorial-list--numbered { padding-left: 1.6rem; }
 .editorial-list--numbered li::marker { font-weight: 900; color: var(--yellow); }
-.story-page--light .editorial-list--numbered li::marker { color: #8a7300; }
+.story-page--light .editorial-list--numbered li::marker { color: var(--yellow); text-shadow: 0 0 0 #111; }
+
+.editorial-list--numbered-cards {
+  list-style: none;
+  counter-reset: risk-card-counter;
+  padding-left: 0;
+  margin-top: 18px;
+}
+
+.editorial-list--numbered-cards li {
+  counter-increment: risk-card-counter;
+  position: relative;
+  margin: 0 0 14px;
+  padding: 16px 18px 16px 58px;
+  background: rgba(255, 220, 0, 0.28);
+  border-radius: 18px;
+}
+
+.editorial-list--numbered-cards li::before {
+  content: counter(risk-card-counter) ".";
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  color: #111;
+  font-weight: 900;
+}
+
+.story-page--light .editorial-list--numbered-cards li {
+  background: rgba(255, 220, 0, 0.35);
+}
 .editorial-quote { margin: 25px 0 0; padding: 16px 20px; border-left: 4px solid var(--yellow); background: rgba(255,255,255,.08); font-size: clamp(1rem,1.35vw,1.15rem); font-weight: 700; line-height: 1.45; }
 .story-page--light .editorial-quote { background: rgba(17,17,17,.055); }
 .text-block + .text-block { margin-top: 21px; padding-top: 4px; border-top: 1px solid currentColor; border-color: rgba(128,128,128,.28); }
@@ -200,7 +229,7 @@ h1, h2, h3, p { text-wrap: pretty; }
 .primary-cta { background: #005073; color: white; }
 .secondary-cta { background: var(--yellow); color: #111; }
 .primary-cta:hover, .secondary-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
-.sources-list { margin: 0; padding-left: 1.4rem; max-height: 48vh; overflow-y: auto; padding-right: 12px; }
+.sources-list { margin: 0; padding-left: 1.4rem; max-height: none; overflow: visible; padding-right: 0; }
 .sources-list li { margin: 0 0 13px; font-size: .78rem; line-height: 1.45; }
 .sources-list a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
@@ -258,7 +287,7 @@ h1, h2, h3, p { text-wrap: pretty; }
   .content-card h1 { font-size: clamp(3rem,15vw,5.2rem); }
   .content-card h2 { font-size: clamp(2rem,10vw,3.3rem); }
   .mega-stat { font-size: clamp(2.8rem,14vw,4.8rem) !important; }
-  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .stat-grid { grid-template-columns: 1fr; }
   .country-grid { grid-template-columns: 1fr; }
   .menu-overlay__nav { grid-template-columns: 1fr; }
   .step { grid-template-columns: 36px 1fr; gap: 12px; }
@@ -1487,6 +1516,67 @@ button.secondary-cta {
   border-color: rgba(255,255,255,.16);
 }
 
+
+.experts-teaser {
+  margin: 24px 0 14px;
+}
+
+.experts-teaser__heading {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.experts-teaser__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.expert-card {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: var(--radius-control);
+  box-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+
+.expert-card__image {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #f3f3f3;
+}
+
+.expert-card__body h4 {
+  margin: 0 0 4px;
+  font-size: .98rem;
+  line-height: 1.2;
+}
+
+.expert-card__role,
+.expert-card__focus {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.35;
+}
+
+.expert-card__role {
+  color: rgba(17,17,17,.8);
+}
+
+.expert-card__focus {
+  margin-top: 6px;
+  font-weight: 800;
+}
+
 .cme-badges {
   display: flex;
   flex-wrap: wrap;
@@ -1518,18 +1608,35 @@ button.secondary-cta {
 .primary-cta--cme {
   min-height: 58px;
   font-size: 1.05rem;
-  background: #111;
-  color: #fff;
+  background: var(--yellow);
+  color: #111;
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
 }
 
 .cme-cta-visual {
-  background: #ffdc00;
+  background: #fff;
+  object-fit: cover;
+  object-position: center;
+  border-color: rgba(0,0,0,.08);
 }
 
 @media (max-width: 640px) {
   .inline-figure--chapter {
     margin-top: 18px;
     aspect-ratio: auto;
+  }
+  .experts-teaser__grid {
+    grid-template-columns: 1fr;
+  }
+  .expert-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+  .expert-card__image {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
   }
   .cme-badges {
     gap: 7px;
@@ -1653,3 +1760,492 @@ button.secondary-cta {
   }
 }
 
+
+/* =========================================================
+   v0.11 – Praxis-FAQ / Praxis-Fälle accordions
+   ========================================================= */
+.accordion-group {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.accordion {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(128, 128, 128, .24);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, .08);
+  padding: 18px 18px 16px;
+  overflow: hidden;
+}
+
+.story-page--light .accordion {
+  background: rgba(17, 17, 17, .035);
+}
+
+.accordion__heading {
+  margin: 0 0 10px !important;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.accordion__teaser p {
+  margin: 0 0 10px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.accordion__toggle {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  margin-top: 6px;
+  padding: 12px 15px;
+  border: 1px solid rgba(128, 128, 128, .28);
+  border-radius: var(--radius-control);
+  background: var(--yellow);
+  color: #111;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion__icon {
+  flex: 0 0 auto;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.accordion__body {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(128, 128, 128, .24);
+}
+
+.accordion__body.is-open {
+  display: block;
+}
+
+.accordion__body p {
+  margin: 0 0 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   v0.11 – Praxis-Workflow slider / swipe cards
+   ========================================================= */
+.workflow-carousel {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 28px;
+}
+
+.workflow-carousel__hint {
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0 0;
+  padding: 0 8px;
+  font-size: .84rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  opacity: .82;
+}
+
+.workflow-carousel__viewport {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, .22);
+  border-radius: var(--radius-card);
+  background: rgba(255,255,255,.08);
+  touch-action: pan-y;
+}
+
+.story-page--light .workflow-carousel__viewport {
+  background: rgba(17,17,17,.035);
+}
+
+.workflow-carousel__track {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  transition: transform .24s ease;
+  will-change: transform;
+}
+
+.workflow-slide {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 0 100%;
+  padding: 22px 22px 18px;
+}
+
+.workflow-slide > * {
+  max-width: 100%;
+}
+
+.workflow-slide h3,
+.workflow-slide p,
+.workflow-slide li {
+  overflow-wrap: anywhere;
+}
+
+.workflow-slide__meta {
+  font-size: .82rem;
+  font-weight: 800;
+  opacity: .75;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.workflow-slide__number {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  margin-top: 14px;
+  background: var(--yellow);
+  color: #111;
+  font-weight: 900;
+  font-size: 1.25rem;
+  border-radius: 50%;
+}
+
+.workflow-slide h3 {
+  margin: 16px 0 8px;
+}
+
+.workflow-carousel__controls {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.workflow-carousel__status {
+  min-width: 58px;
+  text-align: center;
+  font-weight: 900;
+}
+
+.workflow-carousel__button {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid rgba(128, 128, 128, .28);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.workflow-carousel__button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.workflow-carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.workflow-carousel__dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, .38);
+  cursor: pointer;
+}
+
+.workflow-carousel__dot.is-active {
+  background: var(--yellow);
+}
+
+.imprint-brand-heading {
+  margin: 0 0 6px;
+  font-size: .8rem !important;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+
+@media (max-width: 640px) {
+  .accordion {
+    border-radius: 16px;
+    padding: 16px 15px 14px;
+  }
+
+  .accordion__toggle {
+    padding: 11px 13px;
+    border-radius: 12px;
+    font-size: .95rem;
+  }
+
+  .workflow-carousel__hint {
+    font-size: .8rem;
+  }
+
+  .workflow-carousel__viewport {
+    border-radius: 16px;
+  }
+
+  .workflow-slide {
+    padding: 18px 16px 14px;
+  }
+
+  .workflow-slide__meta {
+    font-size: .75rem;
+  }
+
+  .workflow-slide__number {
+    width: 42px;
+    height: 42px;
+    font-size: 1.05rem;
+  }
+
+  .workflow-slide h3 {
+    font-size: 1.12rem;
+    line-height: 1.2;
+  }
+
+  .workflow-carousel__controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .workflow-carousel__button {
+    padding: 11px 12px;
+    font-size: .92rem;
+  }
+
+  .workflow-carousel__status {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+@media print {
+  .accordion__body {
+    display: block !important;
+    border-top: 0 !important;
+    margin-top: 10px !important;
+    padding-top: 0 !important;
+  }
+
+  .accordion__toggle,
+  .workflow-carousel__hint,
+  .workflow-carousel__controls,
+  .workflow-carousel__dots {
+    display: none !important;
+  }
+
+  .workflow-carousel__viewport {
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .workflow-carousel__track {
+    display: block !important;
+    transform: none !important;
+  }
+
+  .workflow-slide {
+    width: 100% !important;
+    padding: 12px 0 !important;
+    border-top: 1px solid rgba(0,0,0,.12);
+    break-inside: avoid;
+  }
+}
+
+/* =========================================================
+   v0.14 – Praxis-Workflow: hard mobile width containment
+   Fixes intrinsic-width expansion caused by the 1600px inline
+   workflow graphic/button inside the flex-based chapter layout.
+   ========================================================= */
+#praxisnavigator .story-page__inner,
+#praxisnavigator .content-card,
+#praxisnavigator .inline-graphic-block,
+#praxisnavigator .inline-graphic-trigger,
+#praxisnavigator .workflow-carousel,
+#praxisnavigator .workflow-carousel__viewport,
+#praxisnavigator .workflow-carousel__track,
+#praxisnavigator .workflow-slide {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#praxisnavigator .content-card {
+  overflow: hidden;
+}
+
+#praxisnavigator .inline-graphic-block,
+#praxisnavigator .inline-graphic-trigger {
+  width: 100%;
+}
+
+#praxisnavigator .inline-graphic-trigger .inline-figure,
+#praxisnavigator .inline-figure--chapter {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  #praxisnavigator .story-page__inner {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    min-width: 0;
+  }
+
+  #praxisnavigator .content-card,
+  #praxisnavigator .content-card--wide {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #praxisnavigator .content-card > *,
+  #praxisnavigator h2,
+  #praxisnavigator .page-subtitle {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #praxisnavigator h2 {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  #praxisnavigator .inline-graphic-block {
+    overflow: hidden;
+  }
+
+  #praxisnavigator .inline-graphic-trigger {
+    overflow: hidden;
+    min-inline-size: 0;
+  }
+
+  #praxisnavigator .inline-graphic-trigger .inline-figure,
+  #praxisnavigator .inline-figure--chapter {
+    aspect-ratio: auto !important;
+    max-height: none !important;
+  }
+}
+
+/* =========================================================
+   v0.26 – Kapitel 02 / Kapitel 08 Nachkorrekturen
+   - Kapitel 02: Grafikrahmen in der Höhe freigeben, damit die
+     16:9-Grafik ohne seitlichen Weißraum in voller Breite erscheint.
+   - Kapitel 08: Nummerierte Risikofaktor-Blöcke in Bold darstellen.
+   ========================================================= */
+#kernaussagen .inline-figure {
+  max-height: none;
+  height: auto;
+}
+
+#risikogruppen .editorial-list--numbered-cards li {
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   v0.27 – Praxis-Workflow Navigation
+   Aktive Buttons: Gelb / schwarze Schrift
+   Inaktive Buttons: Hellgrau / schwarze Schrift
+   ========================================================= */
+#praxisnavigator .workflow-carousel__button {
+  background: var(--yellow, #ffdc00);
+  color: #111;
+  border-color: rgba(17, 17, 17, .16);
+  opacity: 1;
+}
+
+#praxisnavigator .workflow-carousel__button:disabled {
+  background: #f0f0ee;
+  color: #111;
+  border-color: rgba(17, 17, 17, .12);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   v0.28 – Praxis-FAQ / Praxis-Fälle Antwortbereiche
+   Aufgeklappte Antworten: Hellgelb mit schwarzer Schrift.
+   ========================================================= */
+.accordion-group--faq .accordion__body,
+.accordion-group--cases .accordion__body {
+  background: #fff4b8;
+  color: #111;
+  border-top: 0;
+  border-radius: var(--radius-control, 12px);
+  padding: 16px 18px 6px;
+}
+
+.accordion-group--faq .accordion__body p,
+.accordion-group--cases .accordion__body p {
+  color: #111;
+}
+
+/* v0.43 – CME chapter only: responsive, non-interactive speaker cards. */
+#cme-vertiefung .cme-cta-visual { display:block; width:100%; height:auto; max-height:none; aspect-ratio:auto; object-fit:contain; box-shadow:none; margin-bottom:16px; }
+#cme-vertiefung .cme-badges { gap:8px; margin:0 0 20px; }
+#cme-vertiefung .cme-badges span { background:#eee; color:#111; font-weight:800; font-size:.8rem; }
+#cme-vertiefung .cme-badges span:nth-child(2) { background:#111; color:#fff; }
+#cme-vertiefung .experts-teaser { margin:26px 0; }
+#cme-vertiefung .experts-teaser__heading, #cme-vertiefung .cme-section-heading { font-size:1.15rem; text-transform:none; letter-spacing:0; margin:0 0 13px; font-weight:900; }
+#cme-vertiefung .experts-teaser__grid { gap:12px; align-items:stretch; }
+#cme-vertiefung .expert-card { display:flex; flex-direction:column; align-items:stretch; gap:14px; padding:16px; min-width:0; background:#fff; box-shadow:none; border:1px solid #dcdcdc; border-radius:12px; }
+#cme-vertiefung .expert-card__identity { display:flex; align-items:center; gap:12px; min-width:0; }
+#cme-vertiefung .expert-card__image { width:80px; height:80px; flex:0 0 80px; border-radius:50%; object-fit:cover; object-position:50% 40%; }
+#cme-vertiefung .expert-card:nth-child(2) .expert-card__image { object-position:50% 31%; }
+#cme-vertiefung .expert-card__body { min-width:0; }
+#cme-vertiefung .expert-card__body h4 { font-size:1rem; line-height:1.25; font-weight:900; margin:0 0 5px; overflow-wrap:break-word; }
+#cme-vertiefung .expert-card__role { font-size:.79rem; line-height:1.4; margin:0; color:#525252; }
+#cme-vertiefung .expert-card__lecture { border-top:1px solid #e4e4e4; padding-top:12px; }
+#cme-vertiefung .expert-card__part { font-size:.73rem; font-weight:900; color:#5f5100; text-transform:uppercase; letter-spacing:.08em; }
+#cme-vertiefung .expert-card__focus { font-size:.93rem; line-height:1.38; font-weight:800; margin:5px 0 0; }
+#cme-vertiefung .cme-bullet-list { margin-top:0; }
+#cme-vertiefung .cme-bullet-list li { margin:8px 0; }
+#cme-vertiefung .primary-cta--cme { background:var(--yellow,#ffdc00); color:#111; width:100%; border:1px solid rgba(17,17,17,.12); min-height:56px; box-shadow:none; }
+#cme-vertiefung .primary-cta--cme:hover { background:#f0d000; color:#111; }
+#cme-vertiefung .cme-certification-note { margin:14px 0 0; font-size:.85rem; line-height:1.5; font-weight:400; color:#444; border-left:4px solid var(--yellow,#ffdc00); background:rgba(17,17,17,.055); padding:16px 20px; }
+@media (max-width:640px) {
+ #cme-vertiefung .experts-teaser__grid { grid-template-columns:1fr; }
+ #cme-vertiefung .expert-card { padding:14px; }
+ #cme-vertiefung .cme-badges span { font-size:.75rem; }
+}
+
+/* v0.44 – Merkkasten und vollständige Literaturliste */
+#kernaussagen .stats-takeaway { margin-top:18px; font-weight:400; }
+#kernaussagen .stats-takeaway strong { font-weight:800; }
+#literatur .sources-list { max-height:none; height:auto; overflow:visible; overflow-wrap:anywhere; }

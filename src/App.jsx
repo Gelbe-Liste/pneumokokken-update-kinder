@@ -14,8 +14,10 @@ import ImprintContent from "./components/ImprintContent";
 import CtaContent from "./components/CtaContent";
 import ImageLightbox from "./components/ImageLightbox";
 import { generateProjectPdf } from "./pdf/generatePdf";
+import { getStandaloneMode } from "./tracking/displayMode";
+import AnalyticsConsent from "./consent/AnalyticsConsent";
+import PosthogDiagnostics from "./tracking/PosthogDiagnostics";
 import {
-  getEntryPoint,
   initPianoTracking,
   sanitizePageUrl,
   trackEvent,
@@ -23,16 +25,16 @@ import {
 } from "./tracking/piano";
 
 function PageContent({ page, onOpenGraphic, onPdf, pdfGenerating }) {
-  const graphicHandler = page.inlineImage || page.zoomable ? onOpenGraphic : undefined;
+  const graphicHandler = page.disableGraphicOpen ? undefined : (page.inlineImage || page.zoomable ? onOpenGraphic : undefined);
   switch (page.kind) {
     case "hero": return <HeroContent page={page} />;
     case "stats": return <StatsContent page={page} onOpenGraphic={graphicHandler} />;
-    case "steps": return <StepsContent page={page} onOpenGraphic={graphicHandler} />;
+    case "steps": return <StepsContent page={page} onOpenGraphic={graphicHandler} pageName={project.meta.analytics.page} />;
     case "sources": return <SourcesContent page={page} project={project} onPdf={onPdf} pdfGenerating={pdfGenerating} />;
     case "video": return <VideoContent page={page} project={project} />;
     case "imprint": return <ImprintContent page={page} imprint={project.imprint} />;
     case "cta": return <CtaContent page={page} project={project} onOpenGraphic={graphicHandler} />;
-    default: return <StandardContent page={page} onOpenGraphic={graphicHandler} />;
+    default: return <StandardContent page={page} onOpenGraphic={graphicHandler} pageName={project.meta.analytics.page} />;
   }
 }
 
@@ -114,22 +116,20 @@ export default function App() {
   }, [pdfGenerating, activeIndex, pageName]);
 
   useEffect(() => {
-    initPianoTracking({ project_id: project.meta.projectId, entry_point: getEntryPoint() });
+    initPianoTracking({ project_id: project.meta.projectId, standalone_mode: getStandaloneMode() });
     document.title = project.meta.title;
     trackOnce("page-display", "page.display", {
       page: pageName,
       page_url: sanitizePageUrl(),
-      de_page_category: ["med.i.scroll", project.meta.analytics.medicalField, project.meta.analytics.indication],
+      standalone_mode: getStandaloneMode(),
+      de_page_category: [
+        ...(project.meta.analytics.specialtyCategories || []),
+        ...(project.meta.analytics.contentTypeCategories || [])
+      ],
       de_page_tags: project.meta.analytics.tags,
       page_type: project.meta.analytics.pageType,
       visitor_type: project.meta.analytics.visitorType,
-      article_category: project.meta.analytics.articleCategory,
-      product_name: project.meta.analytics.product?.name || undefined,
-      product_mol: project.meta.analytics.product?.molecules?.length ? project.meta.analytics.product.molecules : undefined,
-      product_titulaire: project.meta.analytics.product?.titulaire || undefined,
-      product_ATC_class_code: project.meta.analytics.product?.atcClassCodes?.length ? project.meta.analytics.product.atcClassCodes : undefined,
-      product_ATC_class_name: project.meta.analytics.product?.atcClassNames?.length ? project.meta.analytics.product.atcClassNames : undefined,
-      product_UCD10_codes: project.meta.analytics.product?.ucd10Codes?.length ? project.meta.analytics.product.ucd10Codes : undefined
+      article_category: project.meta.analytics.articleCategory
     });
 
     const onScroll = () => {
@@ -176,6 +176,8 @@ export default function App() {
         ))}
       </main>
       <ImageLightbox open={Boolean(openGraphic)} image={openGraphic?.inlineImage || openGraphic?.background} imageId={openGraphic?.imageId || openGraphic?.id} title={openGraphic?.kicker || openGraphic?.nav || "Grafik"} chapterId={openGraphic?.id} pageName={pageName} onClose={handleCloseGraphic} />
+      <AnalyticsConsent projectId={project.meta.projectId} />
+      <PosthogDiagnostics />
     </>
   );
 }
